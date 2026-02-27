@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Yvonne 💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(135deg, #ffe6f0, #ffd6e7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  flex-direction: column;
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+  padding: 20px;
+}
+
+/* Floating Hearts */
+.heart {
+  position: fixed;
+  color: #ff4f87;
+  animation: floatUp linear forwards;
+  opacity: 0.5;
+  font-size: 16px;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(100vh); }
+  to { transform: translateY(-10vh); }
+}
+
+/* Envelope */
+.envelope {
+  position: relative;
+  width: min(260px, 80vw);
+  height: calc(min(260px, 80vw) * 0.62);
+  cursor: pointer;
+  transition: 0.5s;
+}
+
+.shake {
+  animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+  25% { transform: rotate(2deg); }
+  50% { transform: rotate(-2deg); }
+  75% { transform: rotate(2deg); }
+}
+
+.base {
+  width: 100%;
+  height: 100%;
+  background: #ff6b9d;
+  position: absolute;
+  bottom: 0;
+  border-radius: 8px;
+}
+
+.flap {
+  width: 100%;
+  height: 100%;
+  background: #ff4f87;
+  position: absolute;
+  top: 0;
+  clip-path: polygon(0 0, 50% 65%, 100% 0);
+  transform-origin: top;
+  transition: transform 0.8s ease;
+}
+
+.open .flap {
+  transform: rotateX(180deg);
+}
+
+/* Button */
+.open-btn {
+  margin-top: 24px;
+  padding: 12px 26px;
+  border: none;
+  background: #ff4f87;
+  color: white;
+  font-size: 16px;
+  border-radius: 25px;
+  cursor: pointer;
+  display: none;
+}
+
+/* Letter */
+.letter {
+  position: relative;
+  margin-top: 20px;
+  width: min(360px, 90vw);
+  max-height: 65vh;
+  overflow-y: auto;
+  background: white;
+  padding: 22px;
+  border-radius: 14px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+  display: none;
+  animation: slideUp 0.8s ease forwards;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(60px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.letter h2 {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(24px, 6vw, 28px);
+  color: #ff4f87;
+  margin-bottom: 10px;
+  text-shadow: 0 0 10px #ff9cc3;
+}
+
+.typing {
+  white-space: pre-line;
+  border-right: 2px solid #ff4f87;
+  animation: blink 0.8s infinite;
+  font-size: clamp(14px, 4vw, 16px);
+}
+
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+
+.signature {
+  margin-top: 20px;
+  font-family: 'Dancing Script', cursive;
+  font-size: 22px;
+  color: #ff4f87;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: 1s;
+}
+
+.signature.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Confetti */
+.confetti {
+  position: fixed;
+  width: 8px;
+  height: 12px;
+  top: -10px;
+  opacity: 0.8;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* Sparkle */
+.sparkle {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  background: #ff4f87;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: sparkleFade 0.6s linear forwards;
+}
+
+@keyframes sparkleFade {
+  to {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="envelope" onclick="openEnvelope()">
+  <div class="flap"></div>
+  <div class="base"></div>
+</div>
+
+<button class="open-btn" id="openBtn" onclick="openLetter()">
+  Open Letter 💌
+</button>
+
+<div class="letter" id="letter">
+  <h2>To Yvonne 💗</h2>
+  <p class="typing" id="text"></p>
+  <div class="signature" id="sign">— Gigi 💗</div>
+</div>
+
+<script>
+const message = `Helloooo, Yvonne 💗
+
+I just want to thank youuu for always helping me behind my back. 
+Even sa lahat ng utos na ibinigay ko, sinunod mo pa rin — and I really appreciate that more than you know.
+
+Thank you dahil ikaw yung taong lagi kong nauutusan (HAHAHAHA 😭). 
+Sorry if paminsan may katigasan ako ng ulo, but please know that I am very, very thankful for you.
+
+And thank you for choosing me as your prom partner. 
+Niloloko man kita noong una, but deep inside, I’m genuinely grateful and happy.
+
+I hope you enjoy this prom night. 
+You deserve to have the best time ever. ✨💞`;
+
+function openEnvelope() {
+  const env = document.querySelector('.envelope');
+  env.classList.add('shake');
+  setTimeout(() => {
+    env.classList.add('open');
+    document.getElementById('openBtn').style.display = 'block';
+  }, 400);
+}
+
+function openLetter() {
+  document.getElementById('letter').style.display = 'block';
+  typeWriter();
+  startConfetti();
+}
+
+let i = 0;
+function typeWriter() {
+  if (i < message.length) {
+    document.getElementById("text").innerHTML += message.charAt(i);
+    i++;
+    setTimeout(typeWriter, 30);
+  } else {
+    document.getElementById("sign").classList.add("show");
+  }
+}
+
+function startConfetti() {
+  for (let i = 0; i < 120; i++) {
+    const c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.backgroundColor = randomColor();
+    c.style.animationDuration = (Math.random()*2+2)+"s";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),4000);
+  }
+}
+
+function randomColor() {
+  const colors = ["#ff4f87","#ffd166","#06d6a0","#118ab2","#ef476f"];
+  return colors[Math.floor(Math.random()*colors.length)];
+}
+
+setInterval(()=>{
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = "❤";
+  h.style.left = Math.random()*100+"vw";
+  h.style.animationDuration = (Math.random()*3+4)+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),7000);
+},600);
+
+document.addEventListener("mousemove", e => {
+  const s = document.createElement("div");
+  s.className = "sparkle";
+  s.style.left = e.clientX + "px";
+  s.style.top = e.clientY + "px";
+  document.body.appendChild(s);
+  setTimeout(()=>s.remove(),600);
+});
+</script>
+
+</body>
+</html>
